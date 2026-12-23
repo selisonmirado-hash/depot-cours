@@ -1,0 +1,132 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  themes: itu --default;
+}
+
+@plugin "daisyui/theme" {
+  name: "itu";
+  default: true;
+  color-scheme: light;
+
+  --color-primary: #283d8f;
+  --color-primary-content: #ffffff;
+  --color-secondary: #8fd14f;
+  --color-secondary-content: #16260a;
+  --color-error: #d32f2f;
+  --color-error-content: #ffffff;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f6fb;
+  --color-base-300: #dde3f0;
+  --color-base-content: #182030;
+
+  --radius-box: 1rem;
+  --radius-field: 0.75rem;
+  --radius-selector: 9999px;
+}
+
+body:has(#appli:not([hidden])) > header {
+  display: none;
+}
+
+@layer components {
+  .btn {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .titre-section {
+    @apply relative flex items-center gap-2.5 border-b border-base-300 pb-3 text-lg font-bold tracking-tight text-primary;
+  }
+
+  .titre-section::after {
+    content: "";
+    @apply absolute -bottom-px left-0 h-[3px] w-14 rounded-full bg-secondary;
+  }
+
+  .ligne-item {
+    @apply flex flex-wrap items-center gap-3 rounded-xl px-3.5 py-3 transition duration-150 hover:bg-base-200/80 has-checked:opacity-70;
+  }
+
+  .btn-plat {
+    @apply btn btn-xs sm:btn-sm border-0 shadow-none;
+  }
+
+  .champ-focus {
+    @apply border-base-300/90 bg-base-100 transition-[box-shadow,background-color] duration-200 ease-out focus:border-base-300/90 focus:bg-base-100 focus:ring-4 focus:ring-primary/12 focus:outline-none active:border-base-300/90;
+  }
+}
+
+.file-input::file-selector-button {
+  margin-right: 0.75rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.file-input::file-selector-button:hover {
+  background: color-mix(in oklab, var(--color-primary) 20%, transparent);
+}
+
+#email:is(:focus, :focus-visible, :active),
+#motdepasse:is(:focus, :focus-visible, :active) {
+  border-color: transparent !important;
+  outline: none !important;
+}
+
+#contenu iframe {
+  width: 100%;
+  height: 75vh;
+  border: 1px solid var(--color-base-300);
+  border-radius: 0.875rem;
+}
+
+#contenu img {
+  max-width: 100%;
+  border-radius: 0.75rem;
+}
+
+#contenu pre {
+  background: var(--color-base-200);
+  padding: 0.875rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+}
+
+#contenu table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#contenu td,
+#contenu th {
+  border: 1px solid var(--color-base-300);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+@keyframes champ-entree {
+  0% {
+    transform: translateY(1px) scale(0.992);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 0%, transparent);
+  }
+  55% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-primary) 16%, transparent);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 12%, transparent);
+  }
+}
+
+#email:focus,
+#motdepasse:focus {
+  animation: champ-entree 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  border-color: transparent !important;
+  outline: none !important;
+}

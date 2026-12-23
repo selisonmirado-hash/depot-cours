@@ -1,0 +1,18 @@
+{
+  "name": "MyDocs — Dépôt de cours",
+  "short_name": "MyDocs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fb",
+  "theme_color": "#283d8f",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "itu.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

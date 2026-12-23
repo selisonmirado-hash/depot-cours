@@ -1,0 +1,162 @@
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_CLE);
+const $ = id => document.getElementById(id);
+
+function signaler(error) {
+  const el = $('message');
+  el.className = 'toast toast-end z-30 empty:hidden';
+  if (!error) {
+    el.replaceChildren();
+    return;
+  }
+  const texte = typeof error === 'string' ? error : error.message;
+  const boite = document.createElement('div');
+  boite.className = `alert ${texte === 'Document envoyé' ? 'alert-success' : 'alert-error'} text-sm font-medium shadow-lg ring-1 ring-black/5`;
+  boite.textContent = texte;
+  el.replaceChildren(boite);
+}
+
+function reinitialiserMotDePasse() {
+  const champ = $('motdepasse');
+  const btn = $('voir-mdp');
+  if (!champ || !btn) return;
+  champ.type = 'password';
+  btn.setAttribute('aria-pressed', 'false');
+  btn.setAttribute('aria-label', 'Afficher le mot de passe');
+  btn.classList.remove('text-primary');
+  $('icone-oeil').innerHTML = '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />';
+}
+
+async function afficher() {
+  const { data: { session } } = await sb.auth.getSession();
+  $('connexion').hidden = !!session;
+  $('appli').hidden = !session;
+  $('liste').replaceChildren();
+  $('documents').replaceChildren();
+  $('notes').replaceChildren();
+  $('devoirs').replaceChildren();
+  if (!session) return;
+
+  const { data, error } = await sb.from('matiere').select().order('nom');
+  if (error) return signaler(error);
+  $('liste').replaceChildren(...data.map(ligne));
+  $('matiere').replaceChildren(...data.map(m => new Option(m.nom, m.id)));
+  afficherDocuments();
+
+  const choix = $('note-matiere').value;
+  $('note-matiere').replaceChildren(
+    new Option('Sans matière', ''),
+    ...data.map(m => new Option(m.nom, m.id))
+  );
+  $('note-matiere').value = data.some(m => String(m.id) === choix) ? choix : '';
+
+  const filtreMatiere = $('filtre-note-matiere').value;
+  $('filtre-note-matiere').replaceChildren(
+    new Option('Toutes les matières', ''),
+    new Option('Sans matière', '__sans__'),
+    ...data.map(m => new Option(m.nom, m.id))
+  );
+  $('filtre-note-matiere').value =
+    filtreMatiere === '__sans__' || data.some(m => String(m.id) === filtreMatiere)
+      ? filtreMatiere
+      : '';
+
+  afficherNotes();
+
+  const avant = $('devoir-matiere').value;
+  $('devoir-matiere').replaceChildren(...data.map(m => new Option(m.nom, m.id)));
+  if (data.some(m => String(m.id) === avant)) $('devoir-matiere').value = avant;
+  afficherDevoirs();
+}
+
+function bouton(texte, action) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = texte;
+  if (texte === 'Supprimer') {
+    b.className = 'btn-plat bg-error/12 text-error hover:bg-error/20';
+  } else if (texte === 'Lire') {
+    b.className = 'btn-plat bg-primary/12 text-primary hover:bg-primary/20';
+  } else {
+    b.className = 'btn-plat bg-base-200 text-base-content hover:bg-base-300';
+  }
+  b.onclick = action;
+  return b;
+}
+
+function ligne(m) {
+  const li = document.createElement('li');
+  li.className = 'ligne-item';
+
+  const nom = document.createElement('span');
+  nom.className = 'mr-auto font-medium text-base-content';
+  nom.textContent = m.nom;
+
+  li.append(
+    nom,
+    bouton('Renommer', async () => {
+      const nouveauNom = prompt('Nouveau nom', m.nom)?.trim();
+      if (!nouveauNom) return;
+      const { error } = await sb.from('matiere').update({ nom: nouveauNom }).eq('id', m.id);
+      signaler(error);
+      afficher();
+    }),
+    bouton('Supprimer', async () => {
+      if (!confirm('Supprimer ' + m.nom + ' ?')) return;
+      const { error } = await sb.from('matiere').delete().eq('id', m.id);
+      signaler(error);
+      afficher();
+    })
+  );
+  return li;
+}
+
+$('voir-mdp').onclick = () => {
+  const champ = $('motdepasse');
+  const visible = champ.type === 'password';
+  champ.type = visible ? 'text' : 'password';
+
+  const btn = $('voir-mdp');
+  btn.setAttribute('aria-pressed', String(visible));
+  btn.setAttribute('aria-label', visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe');
+  btn.classList.toggle('text-primary', visible);
+
+  $('icone-oeil').innerHTML = visible
+    ? '<path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" />'
+    : '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" />';
+};
+
+$('connexion').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await sb.auth.signInWithPassword({
+    email: $('email').value,
+    password: $('motdepasse').value
+  });
+  signaler(error);
+  if (!error) reinitialiserMotDePasse();
+  afficher();
+};
+
+$('ajout').onsubmit = async e => {
+  e.preventDefault();
+  const nom = $('nom').value.trim();
+  if (!nom) return;
+  const { error } = await sb.from('matiere').insert({ nom });
+  signaler(error);
+  if (!error) $('nom').value = '';
+  afficher();
+};
+
+$('deconnexion').onclick = async () => {
+  await sb.auth.signOut();
+  reinitialiserMotDePasse();
+  signaler(null);
+  afficher();
+};
+
+document.addEventListener('DOMContentLoaded', afficher);
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}

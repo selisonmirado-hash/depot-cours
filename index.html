@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr" data-theme="itu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283d8f">
+  <title>Dépôt de cours</title>
+  <link rel="icon" href="itu.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body class="min-h-dvh bg-base-200/80 text-base-content antialiased selection:bg-primary/15 selection:text-primary">
+  <header class="mx-auto flex max-w-md flex-col items-center px-4 pt-12 pb-2 text-center">
+    <img class="mb-4 size-36 object-contain" src="itu.svg" alt="Logo ITU">
+    <h1 class="text-3xl font-extrabold tracking-tight text-primary">MyDocs</h1>
+    <p class="mt-1 text-sm text-base-content/60">Espace personnel</p>
+  </header>
+
+  <p id="message" class="toast toast-end z-30 empty:hidden" role="status" aria-live="polite"></p>
+
+  <form id="connexion" class="card mx-auto mt-6 w-full max-w-sm border border-base-300/90 bg-base-100/95 shadow-xl shadow-primary/5 backdrop-blur-sm">
+    <div class="card-body gap-3.5 p-6">
+      <input id="email" type="email" placeholder="Email" autocomplete="email" class="input champ-focus w-full" required>
+      <div class="group relative flex items-center">
+        <input id="motdepasse" type="password" placeholder="Mot de passe" autocomplete="current-password" class="input champ-focus w-full pr-11" required>
+        <button id="voir-mdp" type="button" aria-label="Afficher le mot de passe" aria-pressed="false" class="btn btn-ghost btn-xs btn-circle absolute right-2 text-base-content/55 transition duration-200 hover:bg-base-200 hover:text-primary group-focus-within:text-primary group-focus-within:scale-105">
+          <svg id="icone-oeil" xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+      <button class="btn btn-secondary mt-1 w-full font-semibold shadow-sm transition duration-200 active:scale-[0.99]">Se connecter</button>
+    </div>
+  </form>
+
+  <div id="appli" hidden class="min-h-dvh md:grid md:grid-cols-[256px_minmax(0,1fr)]">
+    <aside class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 bg-gradient-to-b from-primary to-[#1c2c6b] px-3.5 py-3 text-primary-content shadow-xl md:h-dvh md:flex-col md:items-stretch md:justify-start md:gap-6 md:px-4 md:py-6">
+      <div class="flex items-center gap-3 px-1.5">
+        <img class="size-10 shrink-0 object-contain" src="itu.svg" alt="Logo ITU">
+        <div class="leading-tight">
+          <span class="block text-base font-bold tracking-tight">MyDocs</span>
+          <span class="hidden text-[11px] text-primary-content/65 md:block">Espace étudiant</span>
+        </div>
+      </div>
+
+      <button id="deconnexion" type="button" class="btn btn-sm border-white/20 bg-white/8 text-primary-content shadow-none hover:border-white/40 hover:bg-white/16 md:order-3 md:mt-auto md:btn-md">
+        Se déconnecter
+      </button>
+
+      <nav aria-label="Navigation principale" class="order-3 flex w-full flex-row gap-1 overflow-x-auto pb-0.5 md:order-2 md:w-auto md:flex-1 md:flex-col md:gap-1.5 md:overflow-visible md:pb-0">
+        <button type="button" data-vers="accueil" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Accueil</button>
+        <button type="button" data-vers="matieres" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Matières</button>
+        <button type="button" data-vers="documents" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Documents</button>
+        <button type="button" data-vers="notes" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Bloc-notes</button>
+        <button type="button" data-vers="devoirs" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Devoirs</button>
+      </nav>
+    </aside>
+
+    <main class="mx-auto w-full max-w-5xl min-w-0 px-4 py-5 md:px-8 md:py-8">
+      <section data-onglet="accueil" class="space-y-5">
+        <div id="compteurs" class="grid grid-cols-2 gap-3.5 sm:grid-cols-4"></div>
+
+        <div class="card border border-base-300/80 bg-base-100 shadow-sm">
+          <div class="card-body gap-3 p-5 md:p-6">
+            <h2 class="titre-section">Devoirs à faire</h2>
+            <ul id="urgents" class="divide-y divide-base-300/60"></ul>
+          </div>
+        </div>
+
+        <div class="card border border-base-300/80 bg-base-100 shadow-sm">
+          <div class="card-body gap-3 p-5 md:p-6">
+            <h2 class="titre-section">Derniers documents</h2>
+            <ul id="recents" class="divide-y divide-base-300/60"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section data-onglet="matieres" class="card border border-base-300/80 bg-base-100 shadow-sm" hidden>
+        <div class="card-body gap-4 p-5 md:p-6">
+          <h2 class="titre-section">Matières</h2>
+          <form id="ajout" class="flex flex-col gap-2.5 sm:flex-row">
+            <input id="nom" placeholder="Nouvelle matière" class="input input-bordered flex-1 focus:input-primary" required>
+            <button class="btn btn-secondary shrink-0 font-semibold">Ajouter</button>
+          </form>
+          <ul id="liste" class="divide-y divide-base-300/60"></ul>
+        </div>
+      </section>
+
+      <section data-onglet="documents" class="card border border-base-300/80 bg-base-100 shadow-sm" hidden>
+        <div class="card-body gap-5 p-5 md:p-6">
+          <h2 class="titre-section">Documents</h2>
+
+          <form id="envoi" class="grid gap-3 sm:grid-cols-[12rem_minmax(0,1fr)_auto]">
+            <select id="matiere" class="select select-bordered w-full focus:select-primary" required></select>
+            <input id="titre" placeholder="Titre" class="input input-bordered w-full focus:input-primary" required>
+            <button class="btn btn-secondary font-semibold">Envoyer</button>
+            <input id="fichier" type="file" class="file-input file-input-ghost w-full bg-base-200/70 sm:col-span-3" required>
+          </form>
+
+          <div class="grid gap-3 border-t border-base-300/70 pt-4 sm:grid-cols-[minmax(0,1fr)_12rem_9rem]">
+            <input id="recherche" type="search" placeholder="Rechercher un titre" class="input input-bordered w-full focus:input-primary">
+            <select id="filtre-matiere" class="select select-bordered w-full"></select>
+            <select id="filtre-type" class="select select-bordered w-full"></select>
+          </div>
+
+          <ul id="documents" class="space-y-1"></ul>
+
+          <article id="lecteur" class="mt-2 rounded-2xl bg-base-200/70 p-4 md:p-5" hidden>
+            <div class="mb-4 flex flex-wrap items-center gap-2 border-b border-base-300 pb-3">
+              <h2 id="lecteur-titre" class="mr-auto text-base font-bold text-primary md:text-lg"></h2>
+              <a id="lecteur-lien" target="_blank" rel="noopener" class="btn btn-sm bg-primary/10 text-primary hover:bg-primary/20">Ouvrir dans un nouvel onglet</a>
+              <button id="fermer" type="button" class="btn btn-sm bg-transparent text-base-content/70 hover:bg-base-300/60">Fermer</button>
+            </div>
+            <div id="contenu" class="max-w-none"></div>
+          </article>
+        </div>
+      </section>
+
+      <section data-onglet="notes" class="card border border-base-300/80 bg-base-100 shadow-sm" hidden>
+        <div class="card-body gap-4 p-5 md:p-6">
+          <h2 class="titre-section">Bloc-notes</h2>
+          <form id="ajout-note" class="space-y-3">
+            <select id="note-matiere" class="select select-bordered w-full sm:max-w-64"></select>
+            <textarea id="contenu-note" rows="6" placeholder="Écris ta note ici…" class="textarea textarea-bordered w-full leading-relaxed focus:textarea-primary" required></textarea>
+            <div class="flex flex-wrap gap-2">
+              <button class="btn btn-secondary font-semibold">Enregistrer</button>
+              <button type="button" id="annuler-note" class="btn btn-ghost">Annuler</button>
+            </div>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-2.5 border-t border-base-300/70 pt-3">
+            <select id="filtre-note-matiere" class="select select-bordered w-full sm:w-52"></select>
+            <input id="filtre-note-date" type="date" aria-label="Filtrer par date" class="input input-bordered w-full sm:w-44">
+            <button type="button" id="reset-filtre-notes" class="btn btn-ghost btn-sm">Réinitialiser</button>
+          </div>
+
+          <ul id="notes" class="divide-y divide-base-300/60 pt-1"></ul>
+        </div>
+      </section>
+
+      <section data-onglet="devoirs" class="card border border-base-300/80 bg-base-100 shadow-sm" hidden>
+        <div class="card-body gap-4 p-5 md:p-6">
+          <h2 class="titre-section">Devoirs</h2>
+          <form id="ajout-devoir" class="grid gap-2.5 sm:grid-cols-[12rem_minmax(0,1fr)_11rem_auto]">
+            <select id="devoir-matiere" class="select select-bordered w-full" required></select>
+            <input id="devoir-titre" placeholder="Devoir à faire" class="input input-bordered w-full focus:input-primary" required>
+            <input id="devoir-date" type="date" class="input input-bordered w-full" required>
+            <button class="btn btn-secondary font-semibold">Ajouter</button>
+          </form>
+          <ul id="devoirs" class="divide-y divide-base-300/60"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+  <script src="documents.js"></script>
+  <script src="lecteur.js"></script>
+  <script src="notes.js"></script>
+  <script src="devoirs.js"></script>
+  <script src="tableau.js"></script>
+</body>
+</html>
