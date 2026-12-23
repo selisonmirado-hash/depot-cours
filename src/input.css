@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @plugin "daisyui" {
-  themes: itu --default;
+  themes: itu --default, itu-dark --prefersdark;
 }
 
 @plugin "daisyui/theme" {
@@ -8,17 +8,38 @@
   default: true;
   color-scheme: light;
 
-  --color-primary: #283d8f;
-  --color-primary-content: #ffffff;
-  --color-secondary: #8fd14f;
-  --color-secondary-content: #16260a;
-  --color-error: #d32f2f;
+  --color-primary: #171717;
+  --color-primary-content: #faf7f2;
+  --color-secondary: #525252;
+  --color-secondary-content: #ffffff;
+  --color-error: #b91c1c;
   --color-error-content: #ffffff;
 
-  --color-base-100: #ffffff;
-  --color-base-200: #f4f6fb;
-  --color-base-300: #dde3f0;
-  --color-base-content: #182030;
+  --color-base-100: #fdfbf7;
+  --color-base-200: #f2ede4;
+  --color-base-300: #dcd5c9;
+  --color-base-content: #1a1a1a;
+
+  --radius-box: 1rem;
+  --radius-field: 0.75rem;
+  --radius-selector: 9999px;
+}
+
+@plugin "daisyui/theme" {
+  name: "itu-dark";
+  color-scheme: dark;
+
+  --color-primary: #e7e2d8;
+  --color-primary-content: #141414;
+  --color-secondary: #a39e93;
+  --color-secondary-content: #141414;
+  --color-error: #ef4444;
+  --color-error-content: #ffffff;
+
+  --color-base-100: #1b1a18;
+  --color-base-200: #121110;
+  --color-base-300: #2e2c28;
+  --color-base-content: #ece7de;
 
   --radius-box: 1rem;
   --radius-field: 0.75rem;
@@ -46,7 +67,7 @@ body:has(#appli:not([hidden])) > header {
   }
 
   .ligne-item {
-    @apply flex flex-wrap items-center gap-3 rounded-xl px-3.5 py-3 transition duration-150 hover:bg-base-200/80 has-checked:opacity-70;
+    @apply flex flex-wrap items-center gap-3 rounded-xl px-3.5 py-3 transition duration-150 hover:bg-base-200/90 has-checked:opacity-70;
   }
 
   .btn-plat {
@@ -58,18 +79,29 @@ body:has(#appli:not([hidden])) > header {
   }
 }
 
-.file-input::file-selector-button {
-  margin-right: 0.75rem;
-  border: 0;
-  border-radius: 0.5rem;
-  background: color-mix(in oklab, var(--color-primary) 12%, transparent);
-  color: var(--color-primary);
-  font-weight: 600;
-  cursor: pointer;
+#compteurs > *,
+#compteurs .card,
+#compteurs .carte {
+  background-image: none !important;
+  background-color: var(--color-base-100) !important;
+  color: var(--color-base-content) !important;
+  border: 1px solid var(--color-base-300) !important;
 }
 
-.file-input::file-selector-button:hover {
-  background: color-mix(in oklab, var(--color-primary) 20%, transparent);
+#compteurs :is(p, span, small, label, div, h2, h3) {
+  color: inherit !important;
+}
+
+#compteurs :is(p, span, small):not(:first-child) {
+  opacity: 0.72;
+}
+
+#envoi .input,
+#envoi .select,
+[data-onglet="documents"] .input,
+[data-onglet="documents"] .select {
+  border-color: var(--color-base-300);
+  background-color: var(--color-base-100);
 }
 
 #email:is(:focus, :focus-visible, :active),

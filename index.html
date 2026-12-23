@@ -3,12 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#283d8f">
+  <meta name="theme-color" content="#171717">
   <title>Dépôt de cours</title>
   <link rel="icon" href="itu.svg">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="style.css">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>
+    (() => {
+      const saved = localStorage.getItem("mydocs-theme");
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = saved || (prefersDark ? "itu-dark" : "itu");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
 <body class="min-h-dvh bg-base-200/80 text-base-content antialiased selection:bg-primary/15 selection:text-primary">
   <header class="mx-auto flex max-w-md flex-col items-center px-4 pt-12 pb-2 text-center">
@@ -19,7 +27,7 @@
 
   <p id="message" class="toast toast-end z-30 empty:hidden" role="status" aria-live="polite"></p>
 
-  <form id="connexion" class="card mx-auto mt-6 w-full max-w-sm border border-base-300/90 bg-base-100/95 shadow-xl shadow-primary/5 backdrop-blur-sm">
+  <form id="connexion" class="card mx-auto mt-6 w-full max-w-sm border border-base-300/90 bg-base-100/95 shadow-sm">
     <div class="card-body gap-3.5 p-6">
       <input id="email" type="email" placeholder="Email" autocomplete="email" class="input champ-focus w-full" required>
       <div class="group relative flex items-center">
@@ -31,12 +39,12 @@
           </svg>
         </button>
       </div>
-      <button class="btn btn-secondary mt-1 w-full font-semibold shadow-sm transition duration-200 active:scale-[0.99]">Se connecter</button>
+      <button class="btn btn-secondary mt-1 w-full font-semibold transition duration-200 active:scale-[0.99]">Se connecter</button>
     </div>
   </form>
 
   <div id="appli" hidden class="min-h-dvh md:grid md:grid-cols-[256px_minmax(0,1fr)]">
-    <aside class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 bg-gradient-to-b from-primary to-[#1c2c6b] px-3.5 py-3 text-primary-content shadow-xl md:h-dvh md:flex-col md:items-stretch md:justify-start md:gap-6 md:px-4 md:py-6">
+    <aside class="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-2.5 bg-primary px-3.5 py-3 text-primary-content md:h-dvh md:flex-col md:items-stretch md:justify-start md:gap-6 md:px-4 md:py-6">
       <div class="flex items-center gap-3 px-1.5">
         <img class="size-10 shrink-0 object-contain" src="itu.svg" alt="Logo ITU">
         <div class="leading-tight">
@@ -45,16 +53,35 @@
         </div>
       </div>
 
-      <button id="deconnexion" type="button" class="btn btn-sm border-white/20 bg-white/8 text-primary-content shadow-none hover:border-white/40 hover:bg-white/16 md:order-3 md:mt-auto md:btn-md">
-        Se déconnecter
-      </button>
+      <div class="flex items-center gap-2 md:order-3 md:mt-auto md:flex-col md:items-stretch">
+        <button id="toggle-theme" type="button" aria-label="Activer le mode sombre" class="btn btn-sm gap-2 border border-base-content/15 bg-base-100/10 text-primary-content hover:bg-base-100/20 md:btn-md">
+          <svg id="icone-lune" xmlns="http://www.w3.org/2000/svg" class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="icone-soleil" xmlns="http://www.w3.org/2000/svg" class="hidden size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <span id="texte-theme">Mode sombre</span>
+        </button>
+        <button id="deconnexion" type="button" class="btn btn-sm border border-base-content/15 bg-base-100/10 text-primary-content hover:bg-base-100/20 md:btn-md">
+          Se déconnecter
+        </button>
+      </div>
 
       <nav aria-label="Navigation principale" class="order-3 flex w-full flex-row gap-1 overflow-x-auto pb-0.5 md:order-2 md:w-auto md:flex-1 md:flex-col md:gap-1.5 md:overflow-visible md:pb-0">
-        <button type="button" data-vers="accueil" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Accueil</button>
-        <button type="button" data-vers="matieres" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Matières</button>
-        <button type="button" data-vers="documents" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Documents</button>
-        <button type="button" data-vers="notes" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Bloc-notes</button>
-        <button type="button" data-vers="devoirs" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white">Devoirs</button>
+        <button type="button" data-vers="accueil" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-base-100/15 hover:text-primary-content">Accueil</button>
+        <button type="button" data-vers="matieres" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-base-100/15 hover:text-primary-content">Matières</button>
+        <button type="button" data-vers="documents" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-base-100/15 hover:text-primary-content">Documents</button>
+        <button type="button" data-vers="notes" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-base-100/15 hover:text-primary-content">Bloc-notes</button>
+        <button type="button" data-vers="devoirs" class="btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-base-100/15 hover:text-primary-content">Devoirs</button>
       </nav>
     </aside>
 
@@ -96,7 +123,13 @@
             <select id="matiere" class="select select-bordered w-full focus:select-primary" required></select>
             <input id="titre" placeholder="Titre" class="input input-bordered w-full focus:input-primary" required>
             <button class="btn btn-secondary font-semibold">Envoyer</button>
-            <input id="fichier" type="file" class="file-input file-input-ghost w-full bg-base-200/70 sm:col-span-3" required>
+            <div class="flex items-center gap-3 rounded-xl border border-base-300 bg-base-100 px-3.5 py-2 sm:col-span-3">
+              <label for="fichier" class="btn btn-sm shrink-0 cursor-pointer bg-base-200 text-base-content hover:bg-base-300">
+                Choisir un fichier
+              </label>
+              <span id="nom-fichier" class="truncate text-sm text-base-content/70">Aucun fichier choisi</span>
+              <input id="fichier" type="file" class="sr-only" required>
+            </div>
           </form>
 
           <div class="grid gap-3 border-t border-base-300/70 pt-4 sm:grid-cols-[minmax(0,1fr)_12rem_9rem]">
@@ -154,6 +187,52 @@
       </section>
     </main>
   </div>
+
+  <script>
+    (() => {
+      const btn = document.getElementById("toggle-theme");
+      const texteTheme = document.getElementById("texte-theme");
+      const iconeLune = document.getElementById("icone-lune");
+      const iconeSoleil = document.getElementById("icone-soleil");
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+      if (btn) {
+        const syncThemeUI = () => {
+          const isDark = document.documentElement.getAttribute("data-theme") === "itu-dark";
+          if (texteTheme) texteTheme.textContent = isDark ? "Mode clair" : "Mode sombre";
+          btn.setAttribute("aria-label", isDark ? "Activer le mode clair" : "Activer le mode sombre");
+          iconeLune?.classList.toggle("hidden", isDark);
+          iconeSoleil?.classList.toggle("hidden", !isDark);
+          if (metaTheme) metaTheme.setAttribute("content", isDark ? "#e7e2d8" : "#171717");
+        };
+
+        syncThemeUI();
+
+        btn.addEventListener("click", () => {
+          const next = document.documentElement.getAttribute("data-theme") === "itu-dark" ? "itu" : "itu-dark";
+          document.documentElement.setAttribute("data-theme", next);
+          localStorage.setItem("mydocs-theme", next);
+          syncThemeUI();
+        });
+      }
+
+      const inputFichier = document.getElementById("fichier");
+      const nomFichier = document.getElementById("nom-fichier");
+      const formEnvoi = document.getElementById("envoi");
+
+      if (inputFichier && nomFichier) {
+        inputFichier.addEventListener("change", () => {
+          nomFichier.textContent = inputFichier.files[0]?.name || "Aucun fichier choisi";
+        });
+      }
+
+      if (formEnvoi && nomFichier) {
+        formEnvoi.addEventListener("reset", () => {
+          nomFichier.textContent = "Aucun fichier choisi";
+        });
+      }
+    })();
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
