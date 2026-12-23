@@ -29,9 +29,18 @@
 
   <form id="connexion" class="card mx-auto mt-6 w-full max-w-sm border border-base-300/90 bg-base-100/95 shadow-sm">
     <div class="card-body gap-3.5 p-6">
+      <div role="tablist" class="grid grid-cols-2 gap-1 rounded-xl bg-base-200 p-1">
+        <button id="onglet-connexion" type="button" role="tab" aria-selected="true" class="btn btn-sm btn-primary font-semibold">
+          Se connecter
+        </button>
+        <button id="onglet-inscription" type="button" role="tab" aria-selected="false" class="btn btn-sm btn-ghost font-semibold">
+          S'inscrire
+        </button>
+      </div>
+
       <input id="email" type="email" placeholder="Email" autocomplete="email" class="input champ-focus w-full" required>
       <div class="group relative flex items-center">
-        <input id="motdepasse" type="password" placeholder="Mot de passe" autocomplete="current-password" class="input champ-focus w-full pr-11" required>
+        <input id="motdepasse" type="password" placeholder="Mot de passe" autocomplete="current-password" minlength="6" class="input champ-focus w-full pr-11" required>
         <button id="voir-mdp" type="button" aria-label="Afficher le mot de passe" aria-pressed="false" class="btn btn-ghost btn-xs btn-circle absolute right-2 text-base-content/55 transition duration-200 hover:bg-base-200 hover:text-primary group-focus-within:text-primary group-focus-within:scale-105">
           <svg id="icone-oeil" xmlns="http://www.w3.org/2000/svg" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
@@ -39,7 +48,7 @@
           </svg>
         </button>
       </div>
-      <button class="btn btn-secondary mt-1 w-full font-semibold transition duration-200 active:scale-[0.99]">Se connecter</button>
+      <button id="valider-auth" class="btn btn-secondary mt-1 w-full font-semibold transition duration-200 active:scale-[0.99]">Se connecter</button>
     </div>
   </form>
 

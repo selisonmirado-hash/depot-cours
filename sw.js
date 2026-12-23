@@ -1,4 +1,4 @@
-const CACHE = 'mydocs-v2';
+const CACHE = 'mydocs-v3';
 const ASSETS = [
   './',
   './index.html',

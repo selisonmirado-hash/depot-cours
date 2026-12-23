@@ -1,6 +1,8 @@
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_CLE);
 const $ = id => document.getElementById(id);
 
+let modeAuth = 'connexion';
+
 function signaler(error) {
   const el = $('message');
   el.className = 'toast toast-end z-30 empty:hidden';
@@ -9,10 +11,44 @@ function signaler(error) {
     return;
   }
   const texte = typeof error === 'string' ? error : error.message;
+  const estSucces =
+    texte === 'Document envoyé' ||
+    texte === 'Compte créé. Vérifie ta boîte mail pour confirmer l’adresse.';
   const boite = document.createElement('div');
-  boite.className = `alert ${texte === 'Document envoyé' ? 'alert-success' : 'alert-error'} text-sm font-medium shadow-lg ring-1 ring-black/5`;
+  boite.className = `alert ${estSucces ? 'alert-success' : 'alert-error'} text-sm font-medium shadow-lg ring-1 ring-black/5`;
   boite.textContent = texte;
   el.replaceChildren(boite);
+}
+
+function definirModeAuth(mode) {
+  modeAuth = mode;
+  const estInscription = mode === 'inscription';
+
+  const ongletConnexion = $('onglet-connexion');
+  const ongletInscription = $('onglet-inscription');
+  const valider = $('valider-auth');
+  const champMdp = $('motdepasse');
+
+  if (ongletConnexion && ongletInscription) {
+    ongletConnexion.setAttribute('aria-selected', String(!estInscription));
+    ongletInscription.setAttribute('aria-selected', String(estInscription));
+
+    ongletConnexion.classList.toggle('btn-primary', !estInscription);
+    ongletConnexion.classList.toggle('btn-ghost', estInscription);
+
+    ongletInscription.classList.toggle('btn-primary', estInscription);
+    ongletInscription.classList.toggle('btn-ghost', !estInscription);
+  }
+
+  if (champMdp) {
+    champMdp.autocomplete = estInscription ? 'new-password' : 'current-password';
+  }
+
+  if (valider) {
+    valider.textContent = estInscription ? 'Créer un compte' : 'Se connecter';
+  }
+
+  signaler(null);
 }
 
 function reinitialiserMotDePasse() {
@@ -110,6 +146,9 @@ function ligne(m) {
   return li;
 }
 
+$('onglet-connexion').onclick = () => definirModeAuth('connexion');
+$('onglet-inscription').onclick = () => definirModeAuth('inscription');
+
 $('voir-mdp').onclick = () => {
   const champ = $('motdepasse');
   const visible = champ.type === 'password';
@@ -127,13 +166,44 @@ $('voir-mdp').onclick = () => {
 
 $('connexion').onsubmit = async e => {
   e.preventDefault();
-  const { error } = await sb.auth.signInWithPassword({
-    email: $('email').value,
-    password: $('motdepasse').value
-  });
-  signaler(error);
-  if (!error) reinitialiserMotDePasse();
-  afficher();
+  const email = $('email').value.trim();
+  const password = $('motdepasse').value;
+  const btnValider = $('valider-auth');
+  if (btnValider) btnValider.disabled = true;
+
+  try {
+    if (modeAuth === 'inscription') {
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: window.location.origin + window.location.pathname
+        }
+      });
+      if (error) {
+        signaler(error);
+        return;
+      }
+
+      if (!data.session) {
+        reinitialiserMotDePasse();
+        definirModeAuth('connexion');
+        signaler('Compte créé. Vérifie ta boîte mail pour confirmer l’adresse.');
+        return;
+      }
+
+      signaler(null);
+      reinitialiserMotDePasse();
+      await afficher();
+    } else {
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      signaler(error);
+      if (!error) reinitialiserMotDePasse();
+      await afficher();
+    }
+  } finally {
+    if (btnValider) btnValider.disabled = false;
+  }
 };
 
 $('ajout').onsubmit = async e => {
@@ -149,11 +219,15 @@ $('ajout').onsubmit = async e => {
 $('deconnexion').onclick = async () => {
   await sb.auth.signOut();
   reinitialiserMotDePasse();
+  definirModeAuth('connexion');
   signaler(null);
   afficher();
 };
 
-document.addEventListener('DOMContentLoaded', afficher);
+document.addEventListener('DOMContentLoaded', () => {
+  definirModeAuth('connexion');
+  afficher();
+});
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
