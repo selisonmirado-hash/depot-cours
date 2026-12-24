@@ -1,10 +1,8 @@
 function montrer(nom) {
   document.querySelectorAll('[data-onglet]').forEach(s => s.hidden = s.dataset.onglet !== nom);
   document.querySelectorAll('nav button').forEach(b => {
-    const actif = b.dataset.vers === nom;
-    b.className = actif
-      ? 'btn justify-start whitespace-nowrap rounded-xl border-0 bg-base-100 font-bold text-primary shadow-md shadow-black/10'
-      : 'btn btn-ghost justify-start whitespace-nowrap rounded-xl font-medium text-primary-content/85 transition hover:bg-white/12 hover:text-white';
+    if (b.dataset.vers === nom) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
   });
   if (nom === 'accueil') afficherTableau();
 }
@@ -47,19 +45,18 @@ async function afficherTableau() {
     ['notes', memos.count, 'Notes'],
     ['devoirs', aFaire.count, 'Devoirs à faire']
   ];
-  $('compteurs').replaceChildren(...compteurs.map(([onglet, total, libelle]) => {
+  $('compteurs').replaceChildren(...compteurs.map(([onglet, total, libelle], i) => {
     const carte = document.createElement('button');
     carte.type = 'button';
-    carte.className = 'group relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[#1d2d6e] p-4 text-left text-primary-content shadow-sm ring-1 ring-primary/10 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/20';
-    const barre = document.createElement('span');
-    barre.className = 'absolute inset-x-0 top-0 h-1 bg-secondary';
+    const couleur = i % 2 ? 'bg-secondary text-secondary-content' : 'bg-primary text-primary-content';
+    carte.className = `cursor-pointer rounded-2xl ${couleur} p-4 text-left shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg`;
     const nombre = document.createElement('div');
     nombre.className = 'mt-1 text-3xl font-extrabold tracking-tight tabular-nums';
     nombre.textContent = total;
     const titre = document.createElement('div');
-    titre.className = 'mt-0.5 text-xs font-medium text-primary-content/80';
+    titre.className = 'mt-0.5 text-xs font-semibold';
     titre.textContent = libelle;
-    carte.append(barre, nombre, titre);
+    carte.append(nombre, titre);
     carte.onclick = () => montrer(onglet);
     return carte;
   }));

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./bulle.css";
 @plugin "daisyui" {
   themes: itu --default, itu-dark --prefersdark;
 }
@@ -8,17 +9,17 @@
   default: true;
   color-scheme: light;
 
-  --color-primary: #171717;
-  --color-primary-content: #faf7f2;
-  --color-secondary: #525252;
-  --color-secondary-content: #ffffff;
-  --color-error: #b91c1c;
+  --color-primary: #0866ff;
+  --color-primary-content: #ffffff;
+  --color-secondary: #4ade80;
+  --color-secondary-content: #052e16;
+  --color-error: #dc2626;
   --color-error-content: #ffffff;
 
-  --color-base-100: #fdfbf7;
-  --color-base-200: #f2ede4;
-  --color-base-300: #dcd5c9;
-  --color-base-content: #1a1a1a;
+  --color-base-100: #ffffff;
+  --color-base-200: #f0f2f5;
+  --color-base-300: #dde1e7;
+  --color-base-content: #1c1e21;
 
   --radius-box: 1rem;
   --radius-field: 0.75rem;
@@ -29,24 +30,24 @@
   name: "itu-dark";
   color-scheme: dark;
 
-  --color-primary: #e7e2d8;
-  --color-primary-content: #141414;
-  --color-secondary: #a39e93;
-  --color-secondary-content: #141414;
-  --color-error: #ef4444;
+  --color-primary: #4c8dff;
+  --color-primary-content: #06122b;
+  --color-secondary: #4ade80;
+  --color-secondary-content: #052e16;
+  --color-error: #dc2626;
   --color-error-content: #ffffff;
 
-  --color-base-100: #1b1a18;
-  --color-base-200: #121110;
-  --color-base-300: #2e2c28;
-  --color-base-content: #ece7de;
+  --color-base-100: #1c1e21;
+  --color-base-200: #121316;
+  --color-base-300: #33363b;
+  --color-base-content: #e8eaed;
 
   --radius-box: 1rem;
   --radius-field: 0.75rem;
   --radius-selector: 9999px;
 }
 
-body:has(#appli:not([hidden])) > header {
+body:has(#appli:not([hidden]))>header {
   display: none;
 }
 
@@ -74,26 +75,26 @@ body:has(#appli:not([hidden])) > header {
     @apply btn btn-xs sm:btn-sm border-0 shadow-none;
   }
 
-  .champ-focus {
-    @apply border-base-300/90 bg-base-100 transition-[box-shadow,background-color] duration-200 ease-out focus:border-base-300/90 focus:bg-base-100 focus:ring-4 focus:ring-primary/12 focus:outline-none active:border-base-300/90;
+  .barre-flottante {
+    @apply mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-3xl border border-base-300 bg-base-100 px-4 pt-2.5 pb-1 shadow-lg shadow-black/8 md:rounded-full md:py-1;
   }
-}
 
-#compteurs > *,
-#compteurs .card,
-#compteurs .carte {
-  background-image: none !important;
-  background-color: var(--color-base-100) !important;
-  color: var(--color-base-content) !important;
-  border: 1px solid var(--color-base-300) !important;
-}
+  .nav-lien {
+    @apply relative flex h-12 cursor-pointer items-center justify-center rounded-xl text-base-content/60 transition-colors hover:bg-base-200 focus-visible:ring-2 focus-visible:ring-primary md:w-16;
+  }
 
-#compteurs :is(p, span, small, label, div, h2, h3) {
-  color: inherit !important;
-}
+  .nav-lien[aria-current="page"] {
+    @apply text-primary;
+  }
 
-#compteurs :is(p, span, small):not(:first-child) {
-  opacity: 0.72;
+  .nav-lien[aria-current="page"]::after {
+    content: "";
+    @apply absolute inset-x-2 bottom-0 h-[3px] rounded-full bg-primary;
+  }
+
+  .champ-focus {
+    @apply border-base-300/90 bg-base-100 duration-200 ease-out focus:border-base-300/90 focus:bg-base-100 focus:ring-4 focus:ring-primary/12 focus:outline-none active:border-base-300/90;
+  }
 }
 
 #envoi .input,
@@ -146,10 +147,12 @@ body:has(#appli:not([hidden])) > header {
     transform: translateY(1px) scale(0.992);
     box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 0%, transparent);
   }
+
   55% {
     transform: translateY(0) scale(1);
     box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-primary) 16%, transparent);
   }
+
   100% {
     transform: translateY(0) scale(1);
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 12%, transparent);

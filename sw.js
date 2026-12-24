@@ -1,9 +1,9 @@
-const CACHE = 'mydocs-v3';
+const CACHE = 'mydocs-v7';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
-  './itu.svg',
+  './logo.svg',
   './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
@@ -14,7 +14,8 @@ const ASSETS = [
   './lecteur.js',
   './notes.js',
   './devoirs.js',
-  './tableau.js'
+  './tableau.js',
+  './bulle.js'
 ];
 
 self.addEventListener('install', event => {
