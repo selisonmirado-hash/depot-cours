@@ -26,7 +26,7 @@
     <p class="mt-1 text-sm text-base-content/60">Espace personnel</p>
   </header>
 
-  <p id="message" class="toast toast-end z-30 empty:hidden" role="status" aria-live="polite"></p>
+  <p id="message" class="toast toast-top toast-center z-[60] empty:hidden" role="status" aria-live="polite"></p>
 
   <form id="connexion" class="card mx-auto mt-6 w-full max-w-sm border border-base-300/90 bg-base-100/95 shadow-sm">
     <div class="card-body gap-3.5 p-6">
@@ -173,6 +173,20 @@
               <button id="fermer" type="button" class="btn btn-sm bg-transparent text-base-content/70 hover:bg-base-300/60">Fermer</button>
             </div>
             <div id="contenu" class="rendu max-w-none"></div>
+
+            <div id="ia" class="mt-4 space-y-3 border-t border-base-300 pt-4" hidden>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-ia="resume" class="btn btn-sm btn-primary">Résumé</button>
+                <button type="button" data-ia="fiche" class="btn btn-sm btn-primary">Fiche</button>
+              </div>
+              <form id="ia-question" class="flex flex-col gap-2 sm:flex-row">
+                <input id="question" placeholder="Pose une question sur ce document" class="input input-bordered flex-1" maxlength="1000" required>
+                <button class="btn btn-secondary font-semibold">Demander</button>
+              </form>
+              <p id="ia-etat" class="text-sm text-base-content/70" role="status"></p>
+              <div id="ia-reponse" class="rendu overflow-x-auto rounded-xl border border-base-300 bg-base-100 p-4" hidden></div>
+              <button type="button" id="ia-enregistrer" class="btn btn-sm btn-secondary" hidden>Enregistrer la réponse</button>
+            </div>
           </article>
         </div>
       </section>
@@ -238,6 +252,24 @@
         </div>
       </section>
     </main>
+
+    <button id="chat-ouvrir" type="button" aria-expanded="false" aria-controls="chat" class="btn btn-secondary fixed right-4 bottom-4 z-40 rounded-full font-semibold !shadow-lg">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+      Chat IA
+    </button>
+
+    <aside id="chat" aria-label="Chat IA" class="fixed inset-y-3 right-3 z-50 flex w-[min(24rem,calc(100vw-1.5rem))] flex-col rounded-3xl border border-base-300 bg-base-100 shadow-2xl" hidden>
+      <div class="flex items-center gap-2 border-b border-base-300 px-4 py-3">
+        <h2 class="mr-auto font-bold text-primary">Chat IA</h2>
+        <button id="chat-nouveau" type="button" class="btn btn-xs bg-base-200">Effacer</button>
+        <button id="chat-fermer" type="button" class="btn btn-xs bg-base-200">Fermer</button>
+      </div>
+      <div id="chat-messages" class="flex-1 space-y-3 overflow-y-auto p-4 text-sm" aria-live="polite"></div>
+      <form id="chat-envoi" class="flex gap-2 border-t border-base-300 p-3">
+        <input id="chat-texte" placeholder="Écris ta question…" aria-label="Message" autocomplete="off" maxlength="4000" class="input input-bordered min-w-0 flex-1 !border-base-300" required>
+        <button id="chat-bouton" class="btn btn-primary">Envoyer</button>
+      </form>
+    </aside>
   </div>
 
   <script>
@@ -307,6 +339,8 @@
   <script src="rendu.js"></script>
   <script src="lecteur.js"></script>
   <script src="editeur.js"></script>
+  <script src="ia.js"></script>
+  <script src="chat.js"></script>
   <script src="notes.js"></script>
   <script src="devoirs.js"></script>
   <script src="tableau.js"></script>

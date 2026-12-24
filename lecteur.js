@@ -1,6 +1,7 @@
 function fermer() {
   $('lecteur').hidden = true;
   $('contenu').replaceChildren();
+  viderIA();
 }
 
 async function lire(d) {
@@ -32,6 +33,7 @@ async function lire(d) {
   $('lecteur-titre').textContent = d.titre;
   $('lecteur-lien').href = data.signedUrl;
   $('lecteur').hidden = false;
+  preparerIA(d);
   $('lecteur').scrollIntoView();
 }
 

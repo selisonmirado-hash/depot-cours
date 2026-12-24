@@ -5,7 +5,7 @@ let modeAuth = 'connexion';
 
 function signaler(error) {
   const el = $('message');
-  el.className = 'toast toast-end z-30 empty:hidden';
+  el.className = 'toast toast-top toast-center z-[60] empty:hidden';
   if (!error) {
     el.replaceChildren();
     return;
