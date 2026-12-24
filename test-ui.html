@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test MyDocs — Tailwind v4 + daisyUI v5</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen bg-base-200">
+  <div class="flex min-h-screen">
+    <aside class="w-60 bg-[#283d8f] text-white p-4 flex flex-col gap-4">
+      <div class="flex items-center gap-2 font-bold text-lg">
+        <img src="itu.svg" alt="Logo ITU" class="w-10 h-10">
+        <span>MyDocs</span>
+      </div>
+      <ul class="menu p-0 gap-1 flex-1">
+        <li><a class="active bg-white text-[#283d8f] font-semibold">Accueil</a></li>
+        <li><a>Matières</a></li>
+        <li><a>Documents</a></li>
+        <li><a>Bloc-notes</a></li>
+        <li><a>Devoirs</a></li>
+      </ul>
+      <button class="btn btn-outline btn-sm text-white border-white/40">Se déconnecter</button>
+    </aside>
+
+    <main class="flex-1 p-6 max-w-4xl space-y-4">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="card bg-base-100 shadow-sm border-t-4 border-[#78b62a] p-4">
+          <div class="text-3xl font-bold text-[#283d8f]">1</div>
+          <div class="text-sm opacity-75">Matières</div>
+        </div>
+        <div class="card bg-base-100 shadow-sm border-t-4 border-[#78b62a] p-4">
+          <div class="text-3xl font-bold text-[#283d8f]">2</div>
+          <div class="text-sm opacity-75">Documents</div>
+        </div>
+      </div>
+
+      <div class="card bg-base-100 shadow-sm p-5 space-y-3">
+        <h2 class="font-bold text-lg text-[#283d8f]">Devoirs</h2>
+        <div class="flex flex-wrap gap-2">
+          <select class="select select-bordered">
+            <option selected>Réseaux</option>
+            <option>Bases de données</option>
+          </select>
+          <input class="input input-bordered flex-1" placeholder="Devoir à faire">
+          <button class="btn bg-[#4f8a17] text-white border-0">Ajouter</button>
+        </div>
+        <div class="flex items-center gap-2 pt-2">
+          <span class="badge bg-[#eef1fb] text-[#283d8f] font-semibold">Réseaux</span>
+          <span>Chapitre 2 · dans 3 j</span>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

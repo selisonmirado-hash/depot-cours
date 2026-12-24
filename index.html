@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0866ff">
+  <meta name="theme-color" content="#2d4e97">
   <title>Dépôt de cours</title>
   <link rel="icon" href="logo.svg">
   <link rel="manifest" href="manifest.webmanifest">
@@ -20,8 +20,8 @@
 </head>
 <body class="min-h-dvh bg-base-200/80 text-base-content antialiased selection:bg-primary/15 selection:text-primary">
   <header class="mx-auto flex max-w-md flex-col items-center px-4 pt-12 pb-2 text-center">
-    <img class="mb-4 size-36 object-contain" src="logo.svg" alt="Logo MyDocs">
-    <h1 class="text-3xl font-extrabold tracking-tight text-primary">MyDocs</h1>
+    <img src="./logo.svg" alt="MyDocs" class="mx-auto h-auto w-64 object-contain" />
+    <h1 class="sr-only">MyDocs</h1>
     <p class="mt-1 text-sm text-base-content/60">Espace personnel</p>
   </header>
 
@@ -55,9 +55,8 @@
   <div id="appli" hidden class="min-h-dvh">
     <header class="sticky top-0 z-20 px-3 pt-3">
       <div class="barre-flottante">
-        <div class="flex items-center gap-2.5">
-          <img class="size-9 shrink-0" src="logo.svg" alt="Logo MyDocs">
-          <span class="text-base font-extrabold tracking-tight">My<span class="text-primary">Docs</span></span>
+        <div class="flex items-center">
+          <img class="h-8 w-auto shrink-0" src="logo.svg" alt="Logo MyDocs">
         </div>
 
         <nav aria-label="Navigation principale" class="order-3 grid w-full grid-cols-5 md:order-2 md:flex md:w-auto md:gap-1">
@@ -226,7 +225,7 @@
           btn.setAttribute("aria-label", isDark ? "Activer le mode clair" : "Activer le mode sombre");
           iconeLune?.classList.toggle("hidden", isDark);
           iconeSoleil?.classList.toggle("hidden", !isDark);
-          if (metaTheme) metaTheme.setAttribute("content", isDark ? "#121316" : "#0866ff");
+          if (metaTheme) metaTheme.setAttribute("content", isDark ? "#121316" : "#2d4e97");
         };
 
         syncThemeUI();

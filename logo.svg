@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <title>MyDocs</title>
-  <rect width="512" height="512" rx="116" fill="#0866ff"/>
-  <path d="M152 104h136l96 96v184a24 24 0 0 1-24 24H152a24 24 0 0 1-24-24V128a24 24 0 0 1 24-24Z" fill="#fff"/>
-  <path d="M288 104l96 96h-72a24 24 0 0 1-24-24Z" fill="#4ade80"/>
-  <g fill="#0866ff"><rect x="168" y="240" width="176" height="28" rx="14"/><rect x="168" y="296" width="176" height="28" rx="14"/></g>
-  <rect x="168" y="352" width="104" height="28" rx="14" fill="#4ade80"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 68">
+  <text x="50%" y="52" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5">
+    <tspan fill="#8ab029">My</tspan><tspan fill="#2d4e97">Docs</tspan>
+  </text>
 </svg>

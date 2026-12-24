@@ -1,35 +1,22 @@
-/* Barre repliée : on ne voit qu'une bulle autour du logo */
+/* Barre repliée : une pilule autour du logo */
 .barre-flottante {
-  --centre: 34px 28px;
-  clip-path: circle(26px at var(--centre));
+  clip-path: inset(4px calc(100% - 154px) calc(100% - 52px) 4px round 40px);
   transition: clip-path 0.7s cubic-bezier(0.6, 0, 0.2, 1);
 }
+@media (min-width: 48rem) {
+  .barre-flottante { clip-path: inset(4px calc(100% - 154px) 4px 4px round 40px); }
+}
 .barre-flottante.ouverte {
-  clip-path: circle(150% at var(--centre));
+  clip-path: inset(-40px round 40px);
   animation: vague 0.7s 0.3s ease-out;
 }
-@media (min-width: 48rem) {
-  .barre-flottante { --centre: 34px 50%; }
-}
 
-/* La goutte qui bouge et son onde */
-#bulle { position: relative; cursor: pointer; }
-#bulle img { border-radius: 50%; }
-.barre-flottante:not(.ouverte) #bulle img { animation: goutte 3s ease-in-out infinite; }
-#bulle::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 36px;
-  height: 36px;
-  margin-top: -18px;
-  border: 2px solid var(--color-primary);
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
+/* Le logo qui flotte comme sur l'eau */
+#bulle { cursor: pointer; }
+.barre-flottante:not(.ouverte) #bulle img { animation: flotte 2.5s ease-in-out infinite; }
+@keyframes flotte {
+  50% { transform: translateY(-3px) scale(1.04, 0.96); }
 }
-.barre-flottante:not(.ouverte) #bulle::after { animation: onde 1.8s ease-out infinite; }
 
 /* Les icônes jaillissent une par une */
 .barre-flottante nav > button {
@@ -46,22 +33,13 @@
 .barre-flottante.ouverte nav > button:nth-child(4) { transition-delay: 0.36s; }
 .barre-flottante.ouverte nav > button:nth-child(5) { transition-delay: 0.43s; }
 
-@keyframes goutte {
-  0%, 100% { border-radius: 50%; }
-  33% { border-radius: 42% 58% 55% 45% / 55% 45% 55% 45%; }
-  66% { border-radius: 58% 42% 45% 55% / 45% 58% 42% 55%; }
-}
-@keyframes onde {
-  from { opacity: 0.6; scale: 1; }
-  to { opacity: 0; scale: 1.4; }
-}
 @keyframes vague {
   35% { transform: scale(1.02, 0.9); }
   65% { transform: scale(0.99, 1.07); }
   85% { transform: scale(1.005, 0.98); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .barre-flottante, .barre-flottante * , #bulle::after { animation: none !important; transition: none !important; }
+  .barre-flottante, .barre-flottante *, #bulle img { animation: none !important; transition: none !important; }
 }
 
 /* Petit rebond des icônes */

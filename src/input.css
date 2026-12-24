@@ -9,10 +9,10 @@
   default: true;
   color-scheme: light;
 
-  --color-primary: #0866ff;
+  --color-primary: #2d4e97;
   --color-primary-content: #ffffff;
-  --color-secondary: #4ade80;
-  --color-secondary-content: #052e16;
+  --color-secondary: #399e3a;
+  --color-secondary-content: #ffffff;
   --color-error: #dc2626;
   --color-error-content: #ffffff;
 
@@ -30,10 +30,10 @@
   name: "itu-dark";
   color-scheme: dark;
 
-  --color-primary: #4c8dff;
-  --color-primary-content: #06122b;
-  --color-secondary: #4ade80;
-  --color-secondary-content: #052e16;
+  --color-primary: #5b7fd4;
+  --color-primary-content: #0c1529;
+  --color-secondary: #52c454;
+  --color-secondary-content: #072108;
   --color-error: #dc2626;
   --color-error-content: #ffffff;
 
@@ -45,6 +45,10 @@
   --radius-box: 1rem;
   --radius-field: 0.75rem;
   --radius-selector: 9999px;
+}
+
+html[data-theme="itu-dark"] img[src$="logo.svg"] {
+  filter: brightness(1.22) contrast(1.05);
 }
 
 body:has(#appli:not([hidden]))>header {
