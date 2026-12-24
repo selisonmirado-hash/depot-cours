@@ -32,6 +32,7 @@
 .barre-flottante.ouverte nav > button:nth-child(3) { transition-delay: 0.29s; }
 .barre-flottante.ouverte nav > button:nth-child(4) { transition-delay: 0.36s; }
 .barre-flottante.ouverte nav > button:nth-child(5) { transition-delay: 0.43s; }
+.barre-flottante.ouverte nav > button:nth-child(6) { transition-delay: 0.5s; }
 
 @keyframes vague {
   35% { transform: scale(1.02, 0.9); }

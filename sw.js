@@ -1,4 +1,4 @@
-const CACHE = 'mydocs-v9';
+const CACHE = 'mydocs-v12';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,9 @@ const ASSETS = [
   './config.js',
   './app.js',
   './documents.js',
+  './rendu.js',
   './lecteur.js',
+  './editeur.js',
   './notes.js',
   './devoirs.js',
   './tableau.js',

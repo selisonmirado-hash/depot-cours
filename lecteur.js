@@ -16,8 +16,7 @@ async function lire(d) {
   if (extension === 'md') {
     const { data: blob, error } = await fichiers().download(d.chemin);
     if (error) return signaler(error);
-    const html = marked.parse(await blob.text());
-    $('contenu').innerHTML = DOMPurify.sanitize(html);  // retire tout script
+    rendre($('contenu'), await blob.text());
   } else if (extension === 'pdf') {
     const cadre = document.createElement('iframe');
     cadre.src = data.signedUrl;

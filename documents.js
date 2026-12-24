@@ -70,6 +70,7 @@ function ligneDocument(d) {
     titre,
     ext,
     bouton('Lire', () => lire(d)),
+    ...(typeDe(d) === 'md' ? [bouton('Modifier', () => modifierDocument(d))] : []),
     bouton('Supprimer', () => supprimer(d))
   );
   return li;

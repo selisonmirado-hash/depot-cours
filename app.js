@@ -12,7 +12,7 @@ function signaler(error) {
   }
   const texte = typeof error === 'string' ? error : error.message;
   const estSucces =
-    texte === 'Document envoyé' ||
+    texte === 'Document envoyé' || texte === 'Document enregistré' ||
     texte === 'Compte créé. Vérifie ta boîte mail pour confirmer l’adresse.';
   const boite = document.createElement('div');
   boite.className = `alert ${estSucces ? 'alert-success' : 'alert-error'} text-sm font-medium shadow-lg ring-1 ring-black/5`;
@@ -77,6 +77,10 @@ async function afficher() {
   $('liste').replaceChildren(...data.map(ligne));
   $('matiere').replaceChildren(...data.map(m => new Option(m.nom, m.id)));
   afficherDocuments();
+
+  const matiereEditeur = $('editeur-matiere').value;
+  $('editeur-matiere').replaceChildren(...data.map(m => new Option(m.nom, m.id)));
+  if (data.some(m => String(m.id) === matiereEditeur)) $('editeur-matiere').value = matiereEditeur;
 
   const choix = $('note-matiere').value;
   $('note-matiere').replaceChildren(
